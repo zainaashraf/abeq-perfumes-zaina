@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    :root {
+  --cream: #FAF8F5;
+  --ink: #1F2933;
+  --gold: #C5A059;
+  --gold-dark: #A6833E;
+  --border: #E5E0D8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  color: var(--ink);
+  background: #FFFFFF;
+  line-height: 1.7;
+}
+
+.bg-cream {
+  background: var(--cream);
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: var(--gold-dark);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--gold);
+  color: var(--gold-dark) !important;
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+.btn-gold {
+  display: inline-block;
+  background: var(--gold);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-gold:hover {
+  background: var(--gold-dark);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.62);
+}
+
+.hero-overlay {
+  position: inset;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: #FFFFFF;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  max-width: 540px;
+  margin-bottom: 20px;
+}
+
+/* Sections */
+.section {
+  padding: 68px 0;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.tag {
+  color: var(--gold-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.section-head h2,
+.about-text h2 {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 32px;
+  align-items: center;
+}
+
+.about-img img {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.about-text p {
+  color: #52606D;
+  margin: 12px 0 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat-box strong {
+  display: block;
+  color: var(--gold-dark);
+  font-size: 1.35rem;
+}
+
+/* Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 22px;
+  text-align: center;
+}
+
+.icon-box {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: rgba(197, 160, 89, 0.16);
+  color: var(--gold-dark);
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+}
+
+.service-card p {
+  color: #52606D;
+  font-size: 0.92rem;
+  margin-top: 8px;
+}
+
+/* Video */
+.video-box {
+  max-width: 860px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #111827;
+}
+
+.video-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Products */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-body p {
+  color: #52606D;
+  font-size: 0.88rem;
+  margin: 4px 0 14px;
+}
+
+.product-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  color: var(--gold-dark);
+}
+
+.btn-sm {
+  background: var(--gold);
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 5px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+/* FAQ */
+.faq-wrap {
+  max-width: 820px;
+}
+
+details {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
+
+summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+details p {
+  color: #52606D;
+  margin-top: 8px;
+}
+
+/* Footer */
+.footer {
+  background: #1F2933;
+  color: #F8FAFC;
+  padding-top: 48px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #334155;
+}
+
+.footer h4 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.footer ul {
+  list-style: none;
+}
+
+.footer li,
+.footer p {
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.footer a {
+  color: #F8FAFC;
+  text-decoration: none;
+}
+
+.socials {
+  display: flex;
+  gap: 14px;
+  font-size: 1.4rem;
+}
+
+.copyright {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.85rem;
+  color: #94A3B8;
+}
+
+/* Login */
+.login-main {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.login-card {
+  width: min(440px, 100%);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.login-card h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 1.6rem;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+.full-width {
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    height: 360px;
+  }
+}
+  </style>
+  
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عِبق | متجر العطور الفاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-spray-can-sparkles"></i></span>
+        <span>عِبق للعطور</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#hero">الرئيسية</a>
+        <a href="#about">نبذة</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#video">فيديو تعريفي</a>
+        <a href="#products">منتجاتنا</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#footer">تواصل معنا</a>
+        <a href="login.html" class="btn-outline">تسجيل الدخول</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="hero" class="hero">
+    <img src="images/images.jpg" alt="تشكيلة عطور عبق الفاخرة" />
+    <div class="hero-overlay">
+      <div class="container">
+        <span class="badge">إصدار محدود</span>
+        <h1>عطور تروي حضورك قبل الكلمات</h1>
+        <p>تركيبات شرقية وفرنسية مختارة بعناية بثبات يدوم طويلاً.</p>
+        <a href="#products" class="btn-gold">تصفح المنتجات</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section bg-cream">
+    <div class="container about-grid">
+      <div class="about-img">
+        <img src="images/images (1).jpg" alt="نبذة عن متجر عبق" />
+      </div>
+      <div class="about-text">
+        <span class="tag">من نحن</span>
+        <h2>نبذة عن متجر عِبق</h2>
+        <p>
+          متجر <strong>عِبق</strong> هو متجر إلكتروني لبيع العطور يجمع بين أصالة العود والعنبر ونعومة الأزهار الفرنسية، بتصميم متجاوب بلغة HTML وCSS فقط.
+        </p>
+        <div class="stats">
+          <div class="stat-box"><strong>+50</strong><span>عطر مختار</span></div>
+          <div class="stat-box"><strong>100%</strong><span>جودة مضمونة</span></div>
+          <div class="stat-box"><strong>24/7</strong><span>دعم العملاء</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">ماذا نقدم</span>
+        <h2>خدماتنا</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon-box"><i class="fa-solid fa-gift"></i></div>
+          <h3>تغليف هدايا فاخر</h3>
+          <p>صناديق أنيقة وبطاقات إهداء مخصصة لكل مناسبة.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-box"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>توصيل سريع وآمن</h3>
+          <p>شحن محمي للزجاجات العطرية مع تغليف متقن.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-box"><i class="fa-solid fa-flask-vial"></i></div>
+          <h3>عينات قبل الشراء</h3>
+          <p>إمكانية تجربة الروائح عبر عينات صغيرة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video" class="section bg-cream">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">جولة سريعة</span>
+        <h2>فيديو تعريفي</h2>
+      </div>
+      <div class="video-box">
+        <iframe
+        src="https://www.youtube.com/embed/06IIWRVste4"
+        title="كيف يُصنع العطور في المصانع؟ - طريقة إنتاج العِطر"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">تشكيلة مختارة</span>
+        <h2>منتجاتنا</h2>
+      </div>
+      <div class="products-grid">
+        <article class="product-card">
+          <img src="images/AL-OD.jpg" alt="عود ملكي" />
+          <div class="product-body">
+            <h3>عود ملكي</h3>
+            <p>عود كمبودي وعنبر دافئ</p>
+            <div class="product-foot"><span>180 ش</span><a href="login.html" class="btn-sm">اطلب</a></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="images/ward.jpg" alt="وردة الشام" />
+          <div class="product-body">
+            <h3>وردة الشام</h3>
+            <p>ورد دمشقي ومسك أبيض</p>
+            <div class="product-foot"><span>145 ش</span><a href="login.html" class="btn-sm">اطلب</a></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="images/lel.jpg" alt="عنبر الليل" />
+          <div class="product-body">
+            <h3>عنبر الليل</h3>
+            <p>عنبر وفانيليا وخشب صندل</p>
+            <div class="product-foot"><span>160 ش</span><a href="login.html" class="btn-sm">اطلب</a></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="images/hmd.jpg" alt="نسيم الحمضيات" />
+          <div class="product-body">
+            <h3>نسيم الحمضيات</h3>
+            <p>برغموت وليمون ومنعش</p>
+            <div class="product-foot"><span>120 ش</span><a href="login.html" class="btn-sm">اطلب</a></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="images/mesk.jpg" alt="مسك الطهارة" />
+          <div class="product-body">
+            <h3>مسك الطهارة</h3>
+            <p>نقاء ناعم وثبات هادئ</p>
+            <div class="product-foot"><span>110 ش</span><a href="login.html" class="btn-sm">اطلب</a></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="images/fanela.jpg" alt="فانيليا سولت" />
+          <div class="product-body">
+            <h3>فانيليا سولت</h3>
+            <p>فانيليا مدغشقر وكراميل</p>
+            <div class="product-foot"><span>155 ش</span><a href="login.html" class="btn-sm">اطلب</a></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="images/sharq.jpg" alt="بخور الشرق" />
+          <div class="product-body">
+            <h3>بخور الشرق</h3>
+            <p>لبان وجلد فاخر وتوابل</p>
+            <div class="product-foot"><span>195 ش</span><a href="login.html" class="btn-sm">اطلب</a></div>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="images/easmen.jpg" alt="ياسمين صباحي" />
+          <div class="product-body">
+            <h3>ياسمين صباحي</h3>
+            <p>ياسمين أبيض وشاي أخضر</p>
+            <div class="product-foot"><span>135 ش</span><a href="login.html" class="btn-sm">اطلب</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section bg-cream">
+    <div class="container faq-wrap">
+      <div class="section-head">
+        <span class="tag">مساعدة</span>
+        <h2>الأسئلة الشائعة</h2>
+      </div>
+      <details open>
+        <summary>كم يستمر ثبات العطر على الملابس والجلد؟</summary>
+        <p>تتراوح مدة الثبات غالباً بين 8 و14 ساعة بحسب نوع العطر وتركيزه.</p>
+      </details>
+      <details>
+        <summary>هل يمكن إرجاع أو استبدال العطر؟</summary>
+        <p>نعم، خلال 7 أيام من الاستلام بشرط بقاء العبوة مغلفة وغير مفتوحة.</p>
+      </details>
+      <details>
+        <summary>هل تتوفر خدمة التغليف كهدية؟</summary>
+        <p>بالتأكيد، يمكنك طلب تغليف الهدايا مع بطاقة إهداء مجانية.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer id="footer" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>اتصل بنا</h4>
+        <p><i class="fa-solid fa-location-dot"></i> شارع عين سارة</p>
+        <p><i class="fa-solid fa-phone"></i> +970 59 9128412</p>
+        <p><i class="fa-solid fa-envelope"></i> zainaghaith@gmail.com</p>
+      </div>
+      <div>
+        <h4>روابط مفيدة</h4>
+        <ul>
+          <li><a href="#about">نبذة عن المتجر</a></li>
+          <li><a href="#products">المنتجات</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+          <li><a href="login.html">تسجيل الدخول</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <div class="socials">
+          <a href="#" aria-label="فيسبوك"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="يوتيوب"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="انستغرام"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">مشروع طالبة:زينة اشرف غيث</div>
+  </footer>
+</body>
+</html>
+  
+</body>
+</html>
